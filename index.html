@@ -44,15 +44,8 @@
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        stone: {
-                            850: '#1c1917',
-                            925: '#12100e',
-                        },
-                        gold: {
-                            400: '#d4af37',
-                            500: '#c5a059',
-                            600: '#a6823e',
-                        }
+                        stone: { 100: 'rgb(var(--s100) / <alpha-value>)', 200: 'rgb(var(--s200) / <alpha-value>)', 300: 'rgb(var(--s300) / <alpha-value>)', 400: 'rgb(var(--s400) / <alpha-value>)', 500: 'rgb(var(--s500) / <alpha-value>)', 600: 'rgb(var(--s600) / <alpha-value>)', 700: 'rgb(var(--s700) / <alpha-value>)', 800: 'rgb(var(--s800) / <alpha-value>)', 850: 'rgb(var(--s850) / <alpha-value>)', 900: 'rgb(var(--s900) / <alpha-value>)', 925: 'rgb(var(--s925) / <alpha-value>)', 950: 'rgb(var(--s950) / <alpha-value>)' },
+                        gold: { 400: 'rgb(var(--g400) / <alpha-value>)', 500: 'rgb(var(--g500) / <alpha-value>)', 600: 'rgb(var(--g600) / <alpha-value>)' },
                     }
                 }
             }
@@ -64,14 +57,14 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #12100e;
+            background: rgb(var(--s925));
         }
         ::-webkit-scrollbar-thumb {
             background: #44403c;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #c5a059;
+            background: rgb(var(--g500));
         }
         .fade-in {
             animation: fadeIn 0.8s ease-out forwards;
@@ -90,8 +83,8 @@
             100% { transform: translateX(220%) skewX(-20deg); }
         }
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 160, 89, 0.25); }
-            50% { box-shadow: 0 28px 55px rgba(197, 160, 89, 0.25), 0 0 18px rgba(212, 175, 55, 0.45); }
+            0%, 100% { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgb(var(--g500) / 0.25); }
+            50% { box-shadow: 0 28px 55px rgb(var(--g500) / 0.25), 0 0 18px rgba(212, 175, 55, 0.45); }
         }
         .float-game {
             animation: float3d 5s ease-in-out infinite, pulseGlow 4s ease-in-out infinite;
@@ -109,7 +102,7 @@
             will-change: transform;
         }
         .tilt-card:hover {
-            box-shadow: 0 25px 50px -12px rgba(197, 160, 89, 0.28);
+            box-shadow: 0 25px 50px -12px rgb(var(--g500) / 0.28);
         }
         .tilt-inner {
             transform: translateZ(28px);
@@ -120,7 +113,7 @@
             overflow: hidden;
             transform-style: preserve-3d;
             transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-            box-shadow: 0 6px 0 #8a6a2f, 0 12px 24px rgba(197, 160, 89, 0.25);
+            box-shadow: 0 6px 0 #8a6a2f, 0 12px 24px rgb(var(--g500) / 0.25);
         }
         .btn-3d::after {
             content: '';
@@ -138,18 +131,18 @@
         }
         .btn-3d:hover {
             transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 0 #8a6a2f, 0 20px 36px rgba(197, 160, 89, 0.42);
+            box-shadow: 0 10px 0 #8a6a2f, 0 20px 36px rgb(var(--g500) / 0.42);
         }
         .btn-3d:active {
             transform: translateY(4px) scale(0.97);
-            box-shadow: 0 2px 0 #8a6a2f, 0 4px 10px rgba(197, 160, 89, 0.2);
+            box-shadow: 0 2px 0 #8a6a2f, 0 4px 10px rgb(var(--g500) / 0.2);
         }
         .btn-3d-dark {
             position: relative;
             overflow: hidden;
             transform-style: preserve-3d;
             transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.2s ease, color 0.2s ease;
-            box-shadow: 0 6px 0 #1c1917, 0 12px 24px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 0 rgb(var(--s850)), 0 12px 24px rgba(0, 0, 0, 0.45);
         }
         .btn-3d-dark::after {
             content: '';
@@ -167,11 +160,11 @@
         }
         .btn-3d-dark:hover {
             transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 0 #292524, 0 20px 34px rgba(197, 160, 89, 0.28);
+            box-shadow: 0 10px 0 #292524, 0 20px 34px rgb(var(--g500) / 0.28);
         }
         .btn-3d-dark:active {
             transform: translateY(4px) scale(0.97);
-            box-shadow: 0 2px 0 #1c1917, 0 4px 10px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 2px 0 rgb(var(--s850)), 0 4px 10px rgba(0, 0, 0, 0.3);
         }
         /* 3D Photo Frames with Perspective Tilt */
         .photo-3d-wrap {
@@ -181,11 +174,11 @@
         .photo-3d {
             transform-style: preserve-3d;
             transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(197, 160, 89, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgb(var(--g500) / 0.2);
             will-change: transform;
         }
         .photo-3d:hover {
-            box-shadow: 0 30px 60px rgba(197, 160, 89, 0.22), 0 0 0 1px rgba(212, 175, 55, 0.55);
+            box-shadow: 0 30px 60px rgb(var(--g500) / 0.22), 0 0 0 1px rgba(212, 175, 55, 0.55);
         }
         #hero-3d-canvas {
             position: absolute;
@@ -225,10 +218,10 @@
         .paper-front {
             position: relative;
             background: linear-gradient(145deg, #f9f5ec 0%, #efe6d5 50%, #e7dcc6 100%);
-            color: #1c1917;
+            color: rgb(var(--s850));
             box-shadow:
                 0 30px 60px -15px rgba(0, 0, 0, 0.75),
-                0 0 0 1px rgba(197, 160, 89, 0.55),
+                0 0 0 1px rgb(var(--g500) / 0.55),
                 inset 0 0 60px rgba(166, 130, 62, 0.14);
             display: flex;
             flex-direction: column;
@@ -252,12 +245,12 @@
         }
         .paper-back {
             transform: rotateY(180deg);
-            background: linear-gradient(145deg, #1c1917 0%, #12100e 60%, #1e1913 100%);
+            background: linear-gradient(145deg, rgb(var(--s850)) 0%, rgb(var(--s925)) 60%, #1e1913 100%);
             color: #f5f0e6;
             box-shadow:
                 0 30px 60px -15px rgba(0, 0, 0, 0.8),
                 0 0 0 1px rgba(212, 175, 55, 0.5),
-                inset 0 0 80px rgba(197, 160, 89, 0.12);
+                inset 0 0 80px rgb(var(--g500) / 0.12);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -280,7 +273,7 @@
         }
     </style>
     <style>
-        .dish { background: linear-gradient(160deg, #2a2522, #171412); border: 1px solid rgba(197,160,89,.25); box-shadow: 0 18px 35px rgba(0,0,0,.45); }
+        .dish { background: linear-gradient(160deg, #2a2522, #171412); border: 1px solid rgb(var(--g500) / .25); box-shadow: 0 18px 35px rgba(0,0,0,.45); }
         .dish-plate { width: 128px; height: 128px; margin: -40px auto 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
             background: radial-gradient(circle at 35% 28%, #fff 0%, #f1ebdd 45%, #b9ae98 100%);
             box-shadow: 0 18px 24px rgba(0,0,0,.55), inset 0 0 0 10px rgba(255,255,255,.55), inset 0 6px 16px 10px rgba(0,0,0,.12); }
@@ -310,8 +303,36 @@
             button::after, .btn-3d::after, .btn-3d-dark::after { display: none; }
         }
     </style>
+    <style id="theme-vars">
+        :root { --s100: 245 245 244; --s200: 231 229 228; --s300: 214 211 209; --s400: 168 162 158; --s500: 120 113 108; --s600: 87 83 78; --s700: 68 64 60; --s800: 41 37 36; --s850: 28 25 23; --s900: 28 25 23; --s925: 18 16 14; --s950: 12 10 9; --g400: 212 175 55; --g500: 197 160 89; --g600: 166 130 62; }
+        :root[data-theme="ocean"] { --s700: 47 68 96; --s800: 30 48 72; --s850: 21 35 56; --s900: 19 31 50; --s925: 11 21 36; --s950: 7 14 26; --g400: 96 205 255; --g500: 56 178 232; --g600: 30 138 190; }
+        :root[data-theme="emerald"] { --s700: 44 80 66; --s800: 26 56 45; --s850: 18 42 33; --s900: 16 37 30; --s925: 9 27 21; --s950: 5 18 14; --g400: 110 231 183; --g500: 62 200 148; --g600: 34 150 108; }
+        :root[data-theme="rose"] { --s700: 92 52 68; --s800: 64 34 46; --s850: 49 25 35; --s900: 43 22 31; --s925: 31 14 22; --s950: 21 9 15; --g400: 255 158 180; --g500: 240 120 150; --g600: 196 82 114; }
+        :root[data-theme="purple"] { --s700: 77 58 110; --s800: 52 38 78; --s850: 39 27 61; --s900: 34 24 54; --s925: 24 15 41; --s950: 16 9 29; --g400: 196 165 255; --g500: 167 130 245; --g600: 126 92 200; }
+    </style>
+    <script>
+        try { document.documentElement.dataset.theme = localStorage.getItem('aura-theme') || 'gold'; } catch {}
+    </script>
 </head>
 <body class="bg-stone-925 text-stone-100 font-sans antialiased selection:bg-gold-500 selection:text-stone-950 overflow-x-hidden pb-24">
+    <div id="splash" aria-hidden="true">
+        <div class="splash-icon"><span class="toon-dance">👨‍🍳</span></div>
+        <div class="splash-name">AURA</div>
+        <div class="splash-sub">Modern Fine Dining</div>
+        <div class="splash-line"></div>
+    </div>
+    <style>
+        #splash { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: rgb(var(--s950)); color: #fff; animation: splash-out .6s ease 2.2s forwards; }
+        .splash-icon { font-size: 56px; animation: splash-in .7s ease both; }
+        .splash-name { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; letter-spacing: .3em; padding-left: .3em; color: rgb(var(--g400)); animation: splash-in .8s ease .25s both; }
+        .splash-sub { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; margin-top: 6px; animation: splash-in .8s ease .5s both; }
+        .splash-line { width: 0; height: 2px; margin-top: 22px; background: rgb(var(--g500)); animation: splash-line 1.6s ease .5s forwards; }
+        @keyframes splash-in { from { opacity: 0; transform: translateY(18px); } }
+        @keyframes splash-line { to { width: 180px; } }
+        @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) { .splash-icon, .splash-name, .splash-sub { animation: none; } .splash-line { animation: none; width: 180px; } }
+    </style>
 
     <!-- App Top Bar -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-stone-925/85 backdrop-blur-xl border-b border-stone-800/80 py-3.5 px-4">
@@ -319,20 +340,10 @@
             <!-- Brand Logo & Language Selector -->
             <div class="flex items-center space-x-2">
                 <span class="font-serif text-lg font-bold tracking-[0.18em] text-white">AURA</span>
-                <label for="lang-select" class="sr-only">Language</label>
                 <span id="visit-wait" title="Visitor count appears once the site is online" class="text-xs text-gold-400 border border-gold-500/35 rounded-full px-2 py-1 whitespace-nowrap">👁 --</span>
 <img id="visit-count" alt="Visit counter" class="hidden h-5 w-auto shrink min-w-0 mx-1">
-<select id="lang-select" onchange="setLanguage(this.value)"
-                        class="bg-stone-900 border border-gold-500/35 text-gold-400 text-xs rounded-full px-2.5 py-1.5 outline-none focus:border-gold-400 cursor-pointer">
-                    <option value="en" selected>EN</option>
-                    <option value="ku">کوردی (KU)</option>
-                    <option value="ar">العربية (AR)</option>
-                    <option value="fr">FR</option>
-                    <option value="es">ES</option>
-                    <option value="it">IT</option>
-                    <option value="de">DE</option>
-                </select>
-            </div>
+<button type="button" id="settings-btn" aria-label="Settings" aria-expanded="false" class="text-sm border border-gold-500/35 text-gold-400 rounded-full w-8 h-8 shrink-0">⚙</button>
+</div>
             <!-- Quick Actions -->
             <div class="flex items-center space-x-2">
                 <button onclick="openQrModal()" class="btn-3d-dark px-3 py-1.5 text-xs font-medium text-gold-400 bg-stone-900 border border-gold-500/30 rounded-full flex items-center gap-1.5">
@@ -353,14 +364,36 @@
     <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" 
-                 onerror="this.src='https://placehold.co/1920x1080/1c1917/c5a059?text=AURA+Fine+Dining'"
-                 alt="AURA restaurant interior" 
-                 class="w-full h-full object-cover object-center scale-105 opacity-30">
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-925 via-stone-925/60 to-stone-925/30"></div>
+            <svg class="w-full h-full" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="400" height="700" fill="#2a1b1d"/><rect y="470" width="400" height="230" fill="#3b2416"/>
+                <rect x="25" y="90" width="90" height="190" rx="45" fill="#1d3354" stroke="#c5a059" stroke-width="4"/><path d="M70 90V280M25 190h90" stroke="#c5a059" stroke-width="2"/><circle class="tw" cx="50" cy="140" r="2" fill="#fff"/><circle class="tw" style="animation-delay:-1s" cx="93" cy="165" r="2" fill="#fff"/><rect x="155" y="90" width="90" height="190" rx="45" fill="#1d3354" stroke="#c5a059" stroke-width="4"/><path d="M200 90V280M155 190h90" stroke="#c5a059" stroke-width="2"/><circle class="tw" cx="180" cy="140" r="2" fill="#fff"/><circle class="tw" style="animation-delay:-1s" cx="223" cy="165" r="2" fill="#fff"/><rect x="285" y="90" width="90" height="190" rx="45" fill="#1d3354" stroke="#c5a059" stroke-width="4"/><path d="M330 90V280M285 190h90" stroke="#c5a059" stroke-width="2"/><circle class="tw" cx="310" cy="140" r="2" fill="#fff"/><circle class="tw" style="animation-delay:-1s" cx="353" cy="165" r="2" fill="#fff"/><g class="sway" style="transform-origin:75px 0;animation-delay:-0s"><path d="M75 0V330" stroke="#8a7a66"/><path d="M53 350q22 -36 44 0z" fill="#c5a059"/><ellipse class="tw" cx="75" cy="358" rx="30" ry="14" fill="#ffd58a" opacity=".45"/></g><g class="sway" style="transform-origin:200px 0;animation-delay:-1s"><path d="M200 0V330" stroke="#8a7a66"/><path d="M178 350q22 -36 44 0z" fill="#c5a059"/><ellipse class="tw" cx="200" cy="358" rx="30" ry="14" fill="#ffd58a" opacity=".45"/></g><g class="sway" style="transform-origin:325px 0;animation-delay:-2s"><path d="M325 0V330" stroke="#8a7a66"/><path d="M303 350q22 -36 44 0z" fill="#c5a059"/><ellipse class="tw" cx="325" cy="358" rx="30" ry="14" fill="#ffd58a" opacity=".45"/></g><g class="walk"><g class="step"><circle cx="0" cy="405" r="14" fill="#f0c3a0"/><path d="M-16 480q0 -56 16 -56t16 56z" fill="#eee"/><path d="M-7 478v34M7 478v34" stroke="#222" stroke-width="8"/><path d="M8 440l30 -12" stroke="#eee" stroke-width="7"/><ellipse cx="42" cy="426" rx="22" ry="4" fill="#c5a059"/><path d="M28 423q14 -22 28 0z" fill="#d6d3d1"/></g></g><g class="nod" style="animation-delay:-0.6s"><circle cx="37" cy="490" r="15" fill="#f0c3a0"/><path d="M17 552q0 -44 20 -44t20 44z" fill="#8b3a46"/></g><g class="nod" style="animation-delay:-0.0s"><circle cx="133" cy="490" r="15" fill="#f0c3a0"/><path d="M113 552q0 -44 20 -44t20 44z" fill="#2f5d62"/></g><ellipse cx="85" cy="552" rx="52" ry="12" fill="#f2ece1"/><path d="M85 560V605" stroke="#5c3a21" stroke-width="7"/><rect x="82" y="530" width="6" height="18" fill="#fff"/><ellipse class="flame" cx="85" cy="524" rx="4" ry="8" fill="#ffb627"/><g class="nod" style="animation-delay:-0.3s"><circle cx="267" cy="490" r="15" fill="#f0c3a0"/><path d="M247 552q0 -44 20 -44t20 44z" fill="#8b3a46"/></g><g class="nod" style="animation-delay:-1.7999999999999998s"><circle cx="363" cy="490" r="15" fill="#f0c3a0"/><path d="M343 552q0 -44 20 -44t20 44z" fill="#2f5d62"/></g><ellipse cx="315" cy="552" rx="52" ry="12" fill="#f2ece1"/><path d="M315 560V605" stroke="#5c3a21" stroke-width="7"/><rect x="312" y="530" width="6" height="18" fill="#fff"/><ellipse class="flame" cx="315" cy="524" rx="4" ry="8" fill="#ffb627"/><g class="nod" style="animation-delay:-1.5s"><circle cx="152" cy="585" r="15" fill="#f0c3a0"/><path d="M132 647q0 -44 20 -44t20 44z" fill="#8b3a46"/></g><g class="nod" style="animation-delay:-0.8999999999999999s"><circle cx="248" cy="585" r="15" fill="#f0c3a0"/><path d="M228 647q0 -44 20 -44t20 44z" fill="#2f5d62"/></g><ellipse cx="200" cy="647" rx="52" ry="12" fill="#f2ece1"/><path d="M200 655V700" stroke="#5c3a21" stroke-width="7"/><rect x="197" y="625" width="6" height="18" fill="#fff"/><ellipse class="flame" cx="200" cy="619" rx="4" ry="8" fill="#ffb627"/>
+            </svg>
+            <!-- Optional real video: upload restaurant.mp4 next to index.html -->
+            <video class="absolute inset-0 w-full h-full object-cover hidden" autoplay muted loop playsinline oncanplay="this.classList.remove('hidden')">
+                <source src="restaurant.mp4" type="video/mp4">
+            </video>
+            <style>
+                .sway { animation: sway 4s ease-in-out infinite; }
+                .tw { animation: tw 2.4s ease-in-out infinite; }
+                .flame { transform-box: fill-box; transform-origin: bottom; animation: flame .5s ease-in-out infinite alternate; }
+                .nod { animation: nod 3s ease-in-out infinite; }
+                .walk { animation: walk 12s linear infinite; }
+                .step { animation: nod .5s ease-in-out infinite; }
+                @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+                @keyframes tw { 50% { opacity: .15; } }
+                @keyframes flame { to { transform: scale(.8, 1.25); } }
+                @keyframes nod { 50% { transform: translateY(-4px); } }
+                @keyframes walk { from { transform: translateX(-70px); } to { transform: translateX(470px); } }
+                @media (prefers-reduced-motion: reduce) { .sway, .tw, .flame, .nod, .walk, .step { animation: none; } .walk { transform: translateX(200px); } }
+            </style>
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-925/80 via-stone-925/45 to-stone-925/20"></div>
         </div>
         <!-- Interactive 3D Three.js Canvas -->
         <canvas id="hero-3d-canvas"></canvas>
+        <span class="toon toon-float" aria-hidden="true" style="top:13%;left:7%;animation-delay:-0.0s">🍕</span>
+        <span class="toon toon-float" aria-hidden="true" style="top:16%;right:8%;animation-delay:-0.7s">🍰</span>
+        <span class="toon toon-float" aria-hidden="true" style="bottom:13%;left:10%;animation-delay:-1.4s">🍝</span>
+        <span class="toon toon-float" aria-hidden="true" style="bottom:16%;right:9%;animation-delay:-2.0999999999999996s">🍷</span>
 
         <!-- Hero Content -->
         <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center fade-in">
@@ -399,24 +432,43 @@
     </section>
     </main>
 
+    <main id="view-order" class="app-view hidden pt-20 pb-32 min-h-screen">
+        <section class="max-w-lg mx-auto px-4 py-6">
+            <h2 class="font-serif text-3xl text-white font-semibold text-center mb-5">Order</h2>
+            <input id="order-search" type="search" aria-label="Search dishes" placeholder="🔍 Search dishes" autocomplete="off" class="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2.5 text-white mb-3">
+            <p id="order-empty" role="status" class="hidden text-center text-sm text-stone-400 py-3">No dishes found.</p>
+            <div id="order-items" class="space-y-2"></div>
+            <form id="order-form" class="mt-6 space-y-3">
+                <p class="flex justify-between text-white font-semibold"><span>Total</span><span id="order-total">£0</span></p>
+                <select id="order-table" required aria-label="Table or takeaway" class="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2.5 text-white">
+                    <option value="">Table or takeaway?</option><option>Table 1</option><option>Table 2</option><option>Table 3</option><option>Table 4</option><option>Table 5</option><option>Table 6</option><option>Table 7</option><option>Table 8</option><option>Table 9</option><option>Table 10</option><option>Takeaway</option>
+                </select>
+                <input id="order-name" required aria-label="Your name" placeholder="Your name" class="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2.5 text-white">
+                <input id="order-phone" type="tel" required aria-label="Phone number" placeholder="Phone number" class="w-full rounded-xl bg-stone-900 border border-stone-700 px-3 py-2.5 text-white">
+                <button type="submit" class="btn-3d w-full rounded-xl bg-gold-500 text-stone-950 font-semibold py-3">Send order</button>
+                <p id="order-status" role="status" class="text-sm text-center text-stone-300">Pay at the restaurant. Tell staff about any allergies.</p>
+            </form>
+        </section>
+    </main>
+
     <!-- APP VIEW 3: EXPERIENCE / INFO -->
     <main id="view-experience" class="app-view hidden pt-20 min-h-screen">
     <section id="floor-map" dir="ltr" class="py-6 px-4 max-w-lg mx-auto text-center">
         <style>
             #floor-map .area { cursor:pointer; }
-            #floor-map .area > rect:first-child { fill:#1c1917; stroke:#57534e; }
+            #floor-map .area > rect:first-child { fill:rgb(var(--s850)); stroke:#57534e; }
             #floor-map text { fill:#e7e5e4; font-size:12px; text-anchor:middle; pointer-events:none; }
             #floor-map .area:focus-visible > rect:first-child { stroke:#fff; stroke-width:3; }
-            #floor-map .area[aria-pressed="true"] > rect:first-child { fill:#c5a059; stroke:#d4af37; }
-            #floor-map .area[aria-pressed="true"] text { fill:#12100e; font-weight:600; }
+            #floor-map .area[aria-pressed="true"] > rect:first-child { fill:rgb(var(--g500)); stroke:rgb(var(--g400)); }
+            #floor-map .area[aria-pressed="true"] text { fill:rgb(var(--s925)); font-weight:600; }
             #floor-map .wall { fill:none; stroke:#e7e5e4; stroke-width:5; }
             #floor-map .area > rect:first-child { rx:0; stroke:#e7e5e4; stroke-width:3; }
             #floor-map .f { fill:#292524; stroke:#a8a29e; stroke-width:1; }
             #floor-map .l { fill:none; stroke:#a8a29e; stroke-width:1; }
-            #floor-map .gap { stroke:#1c1917; stroke-width:6; }
-            #floor-map .area[aria-pressed="true"] .f { fill:#f5e9c8; stroke:#12100e; }
-            #floor-map .area text { paint-order:stroke; stroke:#1c1917; stroke-width:4px; }
-            #floor-map .area[aria-pressed="true"] text { stroke:#c5a059; }
+            #floor-map .gap { stroke:rgb(var(--s850)); stroke-width:6; }
+            #floor-map .area[aria-pressed="true"] .f { fill:#f5e9c8; stroke:rgb(var(--s925)); }
+            #floor-map .area text { paint-order:stroke; stroke:rgb(var(--s850)); stroke-width:4px; }
+            #floor-map .area[aria-pressed="true"] text { stroke:rgb(var(--g500)); }
         </style>
         <h2 class="font-serif text-3xl text-white font-semibold mb-1">Restaurant map</h2>
         <p class="text-stone-400 text-sm mb-4">Tap an area to learn about it.</p>
@@ -567,6 +619,10 @@
             <i data-lucide="sparkles" class="w-5 h-5"></i>
             <span data-i18n="navInfo" class="text-[10px] font-medium">Info</span>
         </button>
+        <button onclick="switchView('order')" data-nav="order" class="app-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-stone-400 hover:text-white transition-all">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Order</span>
+        </button>
     </nav>
 
     <!-- QR Code Scanner Modal -->
@@ -618,6 +674,22 @@
                     <input id="res-name" type="text" required placeholder="Alex Morgan"
                            class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
                 </div>
+                <fieldset>
+                    <legend class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Choose your table</legend>
+                    <div class="grid grid-cols-5 gap-2">
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="1" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">1</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="2" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">2</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="3" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">3</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="4" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">4</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="5" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">5</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="6" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">6</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="7" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">7</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="8" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">8</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="9" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">9</span></label>
+                        <label class="cursor-pointer"><input type="radio" name="res-table" value="10" class="peer sr-only" required><span class="block text-center py-2 rounded-lg border border-stone-700 text-white text-sm peer-checked:bg-gold-500 peer-checked:text-stone-950 peer-focus-visible:ring-2 peer-focus-visible:ring-white">10</span></label>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-1">Your choice is a request. We confirm if the table is free.</p>
+                </fieldset>
                 <div>
                     <label for="res-contact" class="block text-xs uppercase tracking-wider text-stone-400 mb-1.5">Phone or Email</label>
                     <input id="res-contact" type="text" required autocomplete="tel" class="w-full bg-stone-950 border border-stone-700 focus:border-gold-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors">
@@ -670,10 +742,10 @@
             .cloche #food-loader-icon { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 44px; }
             .cloche-lid { position: absolute; left: 15px; bottom: 14px; width: 120px; height: 64px; border-radius: 120px 120px 0 0;
                 background: linear-gradient(120deg, #78716c, #fafaf9 35%, #a8a29e 60%, #57534e); animation: lift .65s ease-in-out infinite; }
-            .cloche-lid::before { content: ''; position: absolute; top: -11px; left: 51px; width: 18px; height: 14px; border-radius: 50%; background: #d4af37; }
-            .cloche-plate { position: absolute; bottom: 6px; left: 0; width: 150px; height: 8px; border-radius: 8px; background: #c5a059; }
+            .cloche-lid::before { content: ''; position: absolute; top: -11px; left: 51px; width: 18px; height: 14px; border-radius: 50%; background: rgb(var(--g400)); }
+            .cloche-plate { position: absolute; bottom: 6px; left: 0; width: 150px; height: 8px; border-radius: 8px; background: rgb(var(--g500)); }
             .load-bar { width: 160px; height: 4px; margin-top: 14px; border-radius: 4px; overflow: hidden; background: #292524; }
-            .load-bar span { display: block; height: 100%; width: 40%; background: #d4af37; animation: slide .65s linear infinite; }
+            .load-bar span { display: block; height: 100%; width: 40%; background: rgb(var(--g400)); animation: slide .65s linear infinite; }
             @keyframes lift { 50% { transform: translateY(-48px) rotate(-10deg); } }
             @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
             @media (prefers-reduced-motion: reduce) { .cloche-lid { animation: none; transform: translateY(-48px); } .load-bar span { animation: none; width: 100%; } }
@@ -1187,11 +1259,19 @@
                 const contact = document.getElementById('res-contact').value.trim();
                 const send = reservationForm.querySelector('[type="submit"]');
                 if (send) send.disabled = true;
+                const table = reservationForm.querySelector('[name="res-table"]:checked')?.value || 'any';
+                // Also list the booking in a Google Sheet (paste the /exec address below)
+                const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5zJvIiGAYHxNRDnxxEDh3Rb03XBJCnDvuKdxgimJiRkoX9CdStS7pkhFC3ftVMlOx4g/exec';
+                let sheetSent = Promise.resolve(false);
+                if (SHEET_URL) {
+                    sheetSent = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
+                        body: JSON.stringify({ name, contact, date, time, guests: `${guests} (Table ${table})` }) }).then(() => true, () => false);
+                }
                 try {
                     const reply = await fetch('https://formsubmit.co/ajax/' + BOOKING_EMAIL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                        body: JSON.stringify({ _subject: 'New AURA booking request', name, contact, date, time, guests })
+                        body: JSON.stringify({ _subject: 'New AURA booking request', name, contact, date, time, guests, table })
                     });
                     const result = await reply.json();
                     if (!reply.ok || String(result.success) !== 'true') throw new Error(result.message);
@@ -1201,7 +1281,15 @@
                     showToast(`Request sent, ${name}. We will contact you to confirm.`);
                     reservationForm.reset();
                 } catch {
-                    showToast('Your request was not sent. Please try again or contact us directly.');
+                    if (await sheetSent) {
+                        // Email failed, but the booking went to the Google Sheet
+                        if (window.gtag) gtag('event', 'booking_request', { guests: guests });
+                        closeModal();
+                        showToast(`Request sent, ${name}. We will contact you to confirm.`);
+                        reservationForm.reset();
+                    } else {
+                        showToast('Your request was not sent. Please try again or contact us directly.');
+                    }
                 } finally {
                     if (send) send.disabled = false;
                 }
@@ -1973,6 +2061,242 @@
         badge.onload = () => { badge.classList.remove('hidden'); document.getElementById('visit-wait').remove(); };
         badge.src = 'https://hits.sh/' + location.host + '.svg?view=today-total&label=visits&color=c5a059';
     }
+    </script>
+    <div id="settings-panel" class="hidden fixed top-16 left-3 right-3 max-w-xs mx-auto z-[80] rounded-2xl border border-gold-500/35 bg-stone-900 p-4">
+        <label for="lang-select" class="block text-white font-semibold mb-2">Language</label>
+        <select id="lang-select" onchange="setLanguage(this.value)"
+                        class="w-full mb-4 bg-stone-900 border border-gold-500/35 text-gold-400 text-xs rounded-full px-2.5 py-1.5 outline-none focus:border-gold-400 cursor-pointer">
+                    <option value="en" selected>EN</option>
+                    <option value="ku">کوردی (KU)</option>
+                    <option value="ar">العربية (AR)</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                    <option value="it">IT</option>
+                    <option value="de">DE</option>
+                </select>
+        <p class="text-white font-semibold mb-3">Theme</p>
+        <div class="grid grid-cols-2 gap-2"></div>
+    </div>
+    <script>
+    (() => {
+        const btn = document.getElementById('settings-btn');
+        const panel = document.getElementById('settings-panel');
+        const root = document.documentElement;
+        const list = [['gold', 'Classic Gold', '#c5a059'], ['ocean', 'Ocean Blue', '#38b2e8'], ['emerald', 'Emerald', '#3ec894'], ['rose', 'Rose', '#f07896'], ['purple', 'Purple', '#a782f5']];
+        const toggle = open => { panel.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); };
+        const mark = () => panel.querySelectorAll('[data-theme-id]').forEach(b => {
+            const on = b.dataset.themeId === (root.dataset.theme || 'gold');
+            b.setAttribute('aria-pressed', on);
+            b.lastChild.textContent = on ? ' ✓' : '';
+        });
+        list.forEach(([id, name, dot]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.themeId = id;
+            b.className = 'flex items-center gap-2 rounded-xl border border-stone-700 px-3 py-2 text-sm text-white';
+            b.innerHTML = `<span style="width:14px;height:14px;border-radius:50%;background:${dot}"></span>${name}<span></span>`;
+            b.onclick = () => {
+                root.dataset.theme = id;
+                try { localStorage.setItem('aura-theme', id); } catch {}
+                mark();
+                toggle(false);
+            };
+            panel.lastElementChild.appendChild(b);
+        });
+        mark();
+        btn.onclick = () => toggle(panel.classList.contains('hidden'));
+        document.addEventListener('click', e => { if (!panel.contains(e.target) && !btn.contains(e.target)) toggle(false); });
+    })();
+    </script>
+    <div class="toon-road" aria-hidden="true"><span>🛵 💨</span></div>
+    <style>
+        .toon { position: absolute; z-index: 2; font-size: 2.5rem; pointer-events: none; }
+        .toon-float { animation: toon-float 3.2s ease-in-out infinite; }
+        .toon-dance { display: inline-block; animation: toon-dance .8s ease-in-out infinite; }
+        .toon-road { position: fixed; left: 0; right: 0; bottom: 88px; height: 40px; overflow: hidden; pointer-events: none; z-index: 30; }
+        .toon-road span { position: absolute; left: 100%; font-size: 28px; white-space: nowrap; animation: toon-ride 14s linear 4s infinite; }
+        .toon-road span::first-letter { font-size: 30px; }
+        @keyframes toon-float { 50% { transform: translateY(-16px) rotate(10deg); } }
+        @keyframes toon-dance { 25% { transform: translateY(-8px) rotate(-12deg); } 75% { transform: translateY(-8px) rotate(12deg); } }
+        @keyframes toon-ride { 0% { left: 100%; } 50%, 100% { left: -90px; } }
+        @media (prefers-reduced-motion: reduce) { .toon-float, .toon-dance { animation: none; } .toon-road { display: none; } }
+    </style>
+    <style>#hero-3d-canvas { display: none !important; }</style>
+    <div id="worker3d" aria-hidden="true"><div class="worker-body"></div></div>
+    <style>
+        #worker3d { position: fixed; right: 14px; bottom: 130px; width: 90px; height: 100px; z-index: 150; pointer-events: none; perspective: 500px; opacity: 0; }
+        #worker3d.show { animation: worker-pop 1.4s ease forwards; }
+        .worker-body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+        .worker-body span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 68px; }
+        #worker3d.show .worker-body { animation: worker-turn 1.4s ease-in-out forwards; }
+        @keyframes worker-pop { 0% { opacity: 0; translate: 0 40px; } 15%, 80% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 20px; } }
+        @keyframes worker-turn { from { transform: rotateY(-90deg); } to { transform: rotateY(90deg); } }
+        @media (prefers-reduced-motion: reduce) { #worker3d { display: none; } }
+    </style>
+    <script>
+    (() => {
+        const worker = document.getElementById('worker3d');
+        // stacked copies give the figure its thickness
+        for (let i = 0; i < 8; i++) {
+            const layer = document.createElement('span');
+            layer.textContent = '👨‍🍳';
+            layer.style.transform = `translateZ(${i * 2 - 8}px)`;
+            if (i < 7) layer.style.filter = 'brightness(.55)';
+            worker.firstElementChild.appendChild(layer);
+        }
+        document.addEventListener('click', e => {
+            if (!e.target.closest('button, .btn-3d, .btn-3d-dark, [role="button"]')) return;
+            worker.classList.remove('show');
+            void worker.offsetWidth; // restart the animation
+            worker.classList.add('show');
+        }, true);
+    })();
+    </script>
+    <script>
+    // Background music made in the browser: soft chords and a bass line
+    (() => {
+        const box = document.getElementById('settings-panel');
+        box.insertAdjacentHTML('beforeend', `
+            <p class="text-white font-semibold mt-4 mb-2">Music</p>
+            <button type="button" id="music-btn" aria-pressed="false" class="w-full rounded-xl border border-stone-700 px-3 py-2 text-sm text-white">▶ Play music</button>
+            <label class="block text-xs text-stone-400 mt-3">Volume <input id="music-vol" type="range" min="0" max="100" value="50" class="w-full"></label>`);
+        const btn = document.getElementById('music-btn');
+        const vol = document.getElementById('music-vol');
+        const chords = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]];
+        const beat = 0.65;
+        let ctx, master, timer, next = 0, bar = 0;
+        const note = (midi, at, length, type, level) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+            gain.gain.setValueAtTime(0.0001, at);
+            gain.gain.exponentialRampToValueAtTime(level, at + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+            osc.connect(gain).connect(master);
+            osc.start(at);
+            osc.stop(at + length);
+        };
+        const schedule = () => {
+            if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
+            while (next < ctx.currentTime + 1) {
+                const chord = chords[bar++ % chords.length];
+                chord.forEach(m => note(m, next, beat * 4, 'sine', 0.07));
+                [0, 7, 12, 7].forEach((step, i) => note(chord[0] - 12 + step, next + i * beat, beat * 0.9, 'triangle', 0.25));
+                next += beat * 4;
+            }
+        };
+        const setVolume = () => { if (master) master.gain.value = vol.value / 100; };
+        const stop = () => {
+            clearInterval(timer);
+            timer = null;
+            ctx?.close();
+            ctx = null;
+            btn.textContent = '▶ Play music';
+            btn.setAttribute('aria-pressed', 'false');
+        };
+        btn.onclick = () => {
+            if (timer) return stop();
+            const Audio = window.AudioContext || window.webkitAudioContext;
+            if (!Audio) { btn.textContent = 'Music is not supported here'; return; }
+            ctx = new Audio();
+            master = ctx.createGain();
+            master.connect(ctx.destination);
+            setVolume();
+            next = 0;
+            schedule();
+            timer = setInterval(schedule, 250);
+            btn.textContent = '⏸ Stop music';
+            btn.setAttribute('aria-pressed', 'true');
+        };
+        vol.oninput = setVolume;
+        document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
+    })();
+    </script>
+    <script>
+    // Food ordering
+    (() => {
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5zJvIiGAYHxNRDnxxEDh3Rb03XBJCnDvuKdxgimJiRkoX9CdStS7pkhFC3ftVMlOx4g/exec';
+        const EMAIL = 'kurdish83322@gmail.com';
+        const list = document.getElementById('order-items');
+        const status = document.getElementById('order-status');
+        const cart = new Map();
+        const dishes = Object.values(menuData).flat();
+        const total = () => [...cart].reduce((sum, [d, n]) => sum + n * parseFloat(d.price.replace(/[^0-9.]/g, '')), 0);
+        const money = v => '£' + (Number.isInteger(v) ? v : v.toFixed(2));
+
+        dishes.forEach(dish => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-3 rounded-2xl bg-stone-900 border border-stone-800 p-3';
+            row.innerHTML = `<div class="flex-1"><p class="text-white text-sm">${dish.name}</p><p class="text-gold-400 text-xs">${dish.price}</p></div>
+                <button type="button" aria-label="Remove one ${dish.name}" class="w-9 h-9 rounded-full border border-stone-700 text-white">−</button>
+                <span class="w-5 text-center text-white">0</span>
+                <button type="button" aria-label="Add one ${dish.name}" class="w-9 h-9 rounded-full bg-gold-500 text-stone-950">+</button>`;
+            const [minus, plus] = row.querySelectorAll('button');
+            const count = row.querySelector('span');
+            const change = step => {
+                const n = Math.min(20, Math.max(0, (cart.get(dish) || 0) + step));
+                n ? cart.set(dish, n) : cart.delete(dish);
+                count.textContent = n;
+                document.getElementById('order-total').textContent = money(total());
+            };
+            minus.onclick = () => change(-1);
+            plus.onclick = () => change(1);
+            row.reset = () => { count.textContent = 0; };
+            list.appendChild(row);
+        });
+
+        // search by dish name or description; hidden dishes stay in the order
+        const search = document.getElementById('order-search');
+        search.addEventListener('input', () => {
+            const words = search.value.trim().toLowerCase().split(/\s+/);
+            let found = 0;
+            dishes.forEach((dish, i) => {
+                const text = (dish.name + ' ' + dish.desc).toLowerCase();
+                const match = words.every(w => text.includes(w));
+                list.children[i].classList.toggle('hidden', !match);
+                if (match) found++;
+            });
+            document.getElementById('order-empty').classList.toggle('hidden', found > 0);
+        });
+
+        document.getElementById('order-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target;
+            if (!cart.size) { status.textContent = 'Please add at least one dish.'; return; }
+            const send = form.querySelector('[type="submit"]');
+            send.disabled = true;
+            status.textContent = 'Sending…';
+            const items = [...cart].map(([d, n]) => `${n}x ${d.name}`).join(', ');
+            const where = document.getElementById('order-table').value;
+            const now = new Date();
+            const order = {
+                name: document.getElementById('order-name').value.trim(),
+                contact: document.getElementById('order-phone').value.trim(),
+                date: now.toLocaleDateString('en-GB'),
+                time: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+                guests: `ORDER, ${where}: ${items}. Total ${money(total())}`
+            };
+            const sheet = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(order) });
+            const mail = fetch('https://formsubmit.co/ajax/' + EMAIL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ _subject: 'New AURA food order', ...order })
+            }).then(async r => { if (String((await r.json()).success) !== 'true') throw new Error(); });
+            const results = await Promise.allSettled([sheet, mail]);
+            send.disabled = false;
+            if (results.every(r => r.status === 'rejected')) {
+                status.textContent = 'Your order was not sent. Please tell a member of staff.';
+                return;
+            }
+            if (window.gtag) gtag('event', 'food_order');
+            status.textContent = 'Order sent. Please wait for staff to confirm it.';
+            cart.clear();
+            form.reset();
+            [...list.children].forEach(row => row.reset());
+            document.getElementById('order-total').textContent = '£0';
+        });
+        window.lucide?.createIcons();
+    })();
     </script>
 </body>
 </html>
